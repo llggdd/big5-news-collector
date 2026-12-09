@@ -1,0 +1,26 @@
+name: collect
+
+# 22:00 UTC = 07:00 KST. Two retries follow in case Google has a bad moment;
+# the script exits early once a complete edition is already live.
+on:
+  schedule:
+    - cron: '0 22 * * *'
+    - cron: '25 22 * * *'
+    - cron: '50 22 * * *'
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Collect and ingest today's edition
+        env:
+          COLLECT_KEY: ${{ secrets.NEWS_COLLECT_KEY }}
+        run: npx tsx collect-and-ingest.mts

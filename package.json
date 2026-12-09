@@ -1,0 +1,15 @@
+{
+  "name": "big5-news-collector",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Daily Google News collector for big5.uk. Runs on GitHub Actions (public repo, free minutes) because Google throttles Cloudflare Workers egress IPs.",
+  "scripts": {
+    "collect": "tsx collect-and-ingest.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.2"
+  }
+}
